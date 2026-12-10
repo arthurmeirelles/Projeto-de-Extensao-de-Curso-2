@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "htmlLang": "pt-BR"
+  },
+  "common": {
+    "brand": "Personnel",
+    "ariaPrimary": "Principal",
+    "ariaLanguage": "Idioma",
+    "logout": "Sair",
+    "demoUnavailable": "Indisponível na versão de demonstração",
+    "nav": {
+      "home": "Início",
+      "employees": "Funcionários",
+      "departments": "Departamentos"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Início",
+      "greetingSub": "Veja como está a situação da empresa hoje.",
+      "stats": {
+        "employees": "Funcionários",
+        "departments": "Departamentos",
+        "openReqs": "Vagas abertas",
+        "onboarding": "Integração concluída"
+      },
+      "cards": {
+        "employees": {
+          "title": "Funcionários",
+          "desc": "Pesquise o quadro de funcionários, abra registros individuais e atualize detalhes de contratação."
+        },
+        "departments": {
+          "title": "Departamentos",
+          "desc": "Revise a estrutura organizacional, as linhas hierárquicas e o número de funcionários por departamento."
+        }
+      }
+    },
+    "employees": {
+      "title": "Funcionários",
+      "pageTitle": "Funcionários",
+      "pageSub": "Pesquise o quadro de funcionários, abra registros individuais e atualize detalhes de contratação.",
+      "searchPlaceholder": "Pesquisar funcionários…",
+      "statusCurrent": "Atuais",
+      "statusPast": "Anteriores",
+      "statusAria": "Mostrar funcionários atuais",
+      "filters": {
+        "btn": "Filtros",
+        "panelAria": "Busca avançada",
+        "departments": "Departamentos",
+        "titles": "Cargos",
+        "hireDate": "Data de contratação",
+        "birthDate": "Data de nascimento",
+        "salary": "Salário atual",
+        "from": "De",
+        "to": "Até",
+        "min": "Mín.",
+        "max": "Máx.",
+        "groupBy": "Agrupar por",
+        "groupDepartment": "Departamento",
+        "groupTitle": "Cargo",
+        "groupNone": "Nenhum",
+        "groupAsc": "A → Z",
+        "groupDesc": "Z → A",
+        "clear": "Limpar filtros",
+        "apply": "Aplicar filtro",
+        "salaryPastNote": "O salário só está disponível para funcionários atuais."
+      },
+      "addBtn": "Adicionar funcionário",
+      "emptyTitle": "Nenhum funcionário encontrado",
+      "emptyDesc": "Tente outra página ou volte mais tarde quando houver registros."
+    },
+    "departments": {
+      "title": "Departamentos",
+      "pageTitle": "Departamentos",
+      "pageSub": "Revise a estrutura organizacional, as linhas hierárquicas e o número de funcionários por departamento.",
+      "searchPlaceholder": "Pesquisar departamentos…",
+      "orgChartBtn": "Visualizar organograma",
+      "addBtn": "Adicionar departamento",
+      "metrics": {
+        "asOf": "Data de referência",
+        "prevYear": "Ano anterior",
+        "nextYear": "Próximo ano",
+        "close": "Fechar"
+      }
+    }
+  }
+}

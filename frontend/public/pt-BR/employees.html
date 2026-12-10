@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function () {
+    function getCookie(name) {
+      var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+    var stored = getCookie("hr_theme");
+    var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<title>Personnel — Funcionários</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="employees">
+
+<header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">PN</span>
+      <span class="brand-name">Personnel</span>
+    </div>
+
+    <nav class="primary-nav" aria-label="Principal">
+      <a class="nav-link" data-page="home" href="index.html">
+        <span class="nav-dot" style="--dot-color: var(--accent);"></span>Início
+      </a>
+      <a class="nav-link" data-page="employees" href="employees.html">
+        <span class="nav-dot" style="--dot-color: var(--tab-emp);"></span>Funcionários
+      </a>
+      <a class="nav-link" data-page="departments" href="departments.html">
+        <span class="nav-dot" style="--dot-color: var(--tab-dpt);"></span>Departamentos
+      </a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="user-chip">
+        <span class="user-avatar" id="userAvatar">A</span>
+        <span class="user-name" id="userName">Alex Rowen</span>
+      </div>
+
+      <span class="demo-unavailable demo-unavailable--below" data-tooltip="Indisponível na versão de demonstração"><button class="logout-btn" id="logoutBtn" type="button" disabled>Sair</button></span>
+
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="lang-option" data-lang-option="en">EN</button>
+        <button type="button" class="lang-option" data-lang-option="pt-BR">PT</button>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="toggle-track">
+          <span class="toggle-thumb">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="desk">
+
+    <div class="page-header">
+      <span class="tab-code page-tab" style="--tab-color: var(--tab-emp);">EMP</span>
+      <div>
+        <h1 class="page-title">Funcionários</h1>
+        <p class="page-sub">Pesquise o quadro de funcionários, abra registros individuais e atualize detalhes de contratação.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="toolbar-search" type="search" id="searchInput" placeholder="Pesquisar funcionários…">
+      <div class="toolbar-actions">
+        <button class="btn btn-ghost" type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">
+          Filtros <span class="filter-count" id="filterCount" hidden></span>
+        </button>
+        <label class="status-switch">
+          <span class="switch-side switch-past">Anteriores</span>
+          <input type="checkbox" role="switch" id="activeToggle" aria-label="Mostrar funcionários atuais" checked>
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-side switch-current">Atuais</span>
+        </label>
+        <span class="demo-unavailable" data-tooltip="Indisponível na versão de demonstração"><button class="btn btn-primary" type="button" disabled>Adicionar funcionário</button></span>
+      </div>
+    </div>
+
+    <section class="filter-panel" id="filterPanel" aria-label="Busca avançada" hidden>
+      <div class="filter-grid">
+        <fieldset class="filter-group filter-group-wide">
+          <legend>Departamentos</legend>
+          <div class="check-list" id="departmentOptions"></div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Cargos</legend>
+          <div class="check-list" id="titleOptions"></div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Data de contratação</legend>
+          <div class="filter-row">
+            <label class="filter-field"><span>De</span><input class="filter-input" type="date" id="hireFrom"></label>
+            <label class="filter-field"><span>Até</span><input class="filter-input" type="date" id="hireTo"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Data de nascimento</legend>
+          <div class="filter-row">
+            <label class="filter-field"><span>De</span><input class="filter-input" type="date" id="birthFrom"></label>
+            <label class="filter-field"><span>Até</span><input class="filter-input" type="date" id="birthTo"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Salário atual</legend>
+          <div class="filter-row">
+            <label class="filter-field"><span>Mín.</span><input class="filter-input" type="number" id="salaryMin" min="0" step="1000" inputmode="numeric"></label>
+            <label class="filter-field"><span>Máx.</span><input class="filter-input" type="number" id="salaryMax" min="0" step="1000" inputmode="numeric"></label>
+          </div>
+          <p class="filter-hint" id="salaryNote" hidden>O salário só está disponível para funcionários atuais.</p>
+        </fieldset>
+
+        <fieldset class="filter-group filter-group-full">
+          <legend>Agrupar por</legend>
+          <div class="filter-row filter-row-selects">
+            <label class="filter-field"><span>Departamento</span>
+              <select class="filter-input" id="groupDepartment">
+                <option value="">Nenhum</option>
+                <option value="asc">A → Z</option>
+                <option value="desc">Z → A</option>
+              </select>
+            </label>
+            <label class="filter-field"><span>Cargo</span>
+              <select class="filter-input" id="groupTitle">
+                <option value="">Nenhum</option>
+                <option value="asc">A → Z</option>
+                <option value="desc">Z → A</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <p class="filter-notice" id="filterNotice" role="status"></p>
+
+      <div class="filter-actions">
+        <button class="btn btn-ghost" type="button" id="filterClear">Limpar filtros</button>
+        <button class="btn btn-primary btn-solid" type="button" id="filterApply">Aplicar filtro</button>
+      </div>
+    </section>
+
+    <p id="resultsSummary" class="results-summary"></p>
+
+    <div id="employeesContent" class="employees-content"></div>
+
+    <div class="pagination-bar">
+      <button id="firstPageBtn" class="btn btn-ghost" type="button">First</button>
+      <button id="prevPageBtn" class="btn btn-ghost" type="button">Previous</button>
+      <span class="page-jump">
+        <button type="button" id="pageDisplayBtn" class="page-display"></button>
+        <input type="number" id="pageInput" class="page-input" min="1" inputmode="numeric" hidden>
+        <span id="pageOfLabel" class="page-of-label"></span>
+      </span>
+      <button id="nextPageBtn" class="btn btn-ghost" type="button">Next</button>
+      <button id="lastPageBtn" class="btn btn-ghost" type="button">Last</button>
+    </div>
+
+  </main>
+
+  <dialog id="employeeDialog" class="employee-dialog" aria-labelledby="employeeDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow" id="employeeDialogEyebrow"></p>
+        <h2 class="dialog-title" id="employeeDialogTitle"></h2>
+      </div>
+      <button type="button" class="dialog-close" id="employeeDialogClose">×</button>
+    </div>
+    <div class="dialog-body" id="employeeDialogBody"></div>
+  </dialog>
+
+  <script src="../cookies.js"></script>
+  <script src="../theme.js"></script>
+  <script src="../auth.js"></script>
+  <script src="../lang.js"></script>
+  <script src="../common.js"></script>
+  <script src="../names.js"></script>
+  <script>
+    (function () {
+      // ---------------------------------------------
+      // Employees data — talks to POST /employees/search on your FastAPI backend
+      //
+      // API_BASE_URL, escapeHtml and errorMessageFrom come from common.js.
+      // ---------------------------------------------
+      const ROWS_PER_PAGE = 25;
+      // Wait this long after the user stops typing before actually
+      // calling the API — keeps the search feeling responsive without
+      // firing a request on every keystroke.
+      const SEARCH_DEBOUNCE_MS = 350;
+
+      const TITLE_COLUMNS = new Set(["title"]);
+      const DEPARTMENT_COLUMNS = new Set(["dept_name", "department_name", "department"]);
+
+      // The backend uses this date as "no end date" (i.e. still current)
+      // in every from_date/to_date pair on GET /employee/{id}.
+      const OPEN_ENDED_DATE = "9999-01-01";
+
+      // Mirrors the backend's SORTABLE_COLUMNS whitelist. Only columns
+      // listed here render as clickable headers — everything else in
+      // the response (whatever SELECT * happens to return) is shown as
+      // a plain, unsortable column.
+      const SORTABLE_COLUMNS = new Set(["id", "birth_date", "first_name", "last_name", "hire_date", "salary"]);
+
+      // Loading/error/pagination text is decided at runtime (it can't be
+      // baked in at build time since it reacts to a live fetch), so it's
+      // kept here the same way home.js/theme.js keep their runtime-only
+      // strings — a small locale-keyed lookup read from <html lang="...">.
+      const STRINGS = {
+        en: {
+          loading: "Loading employees…",
+          errorTitle: "Couldn't load employees",
+          first: "First",
+          prev: "Previous",
+          next: "Next",
+          last: "Last",
+          ofLabel: (totalPages) => `of ${totalPages}`,
+          pageInputLabel: "Page number",
+          pageJumpHint: "Click to jump to a page",
+          resultsCount: (n) => `${n} employee${n === 1 ? "" : "s"}`,
+          close: "Close",
+          errDateRange: "A “From” date can't be later than its “To” date.",
+          errSalaryRange: "Minimum salary can't be higher than maximum salary.",
+          errDepartments: "Couldn't load departments. Press “Apply filter” to retry.",
+          // Short headers for the main table (the dialog keeps the longer labels above).
+          tableColumns: {
+            id: "ID", first_name: "First name", last_name: "Last name",
+            birth_date: "Birth date", hire_date: "Hire date",
+            title: "Title", dept_name: "Department", department_name: "Department", department: "Department",
+            salary: "Salary",
+          },
+          detailLoading: "Loading employee…",
+          detailErrorTitle: "Couldn't load this employee",
+          employeeId: (id) => `Employee #${id}`,
+          present: "Present",
+          none: "None on record",
+          genders: { M: "Male", F: "Female" },
+          currentTitle: "Current title",
+          currentDepartment: "Current department",
+          currentSalary: "Current salary",
+          hireDate: "Hire date",
+          birthDate: "Birth date",
+          gender: "Gender",
+          departments: "Departments",
+          managerRoles: "Manager roles",
+          titles: "Titles",
+          salaries: "Salary history",
+          colDepartment: "Department",
+          colTitle: "Title",
+          colAmount: "Amount",
+          colPeriod: "Period",
+        },
+        "pt-BR": {
+          loading: "Carregando funcionários…",
+          errorTitle: "Não foi possível carregar os funcionários",
+          first: "Primeira",
+          prev: "Anterior",
+          next: "Próxima",
+          last: "Última",
+          ofLabel: (totalPages) => `de ${totalPages}`,
+          pageInputLabel: "Número da página",
+          pageJumpHint: "Clique para ir a uma página",
+          resultsCount: (n) => `${n} funcionário${n === 1 ? "" : "s"}`,
+          close: "Fechar",
+          errDateRange: "A data “De” não pode ser posterior à data “Até”.",
+          errSalaryRange: "O salário mínimo não pode ser maior que o máximo.",
+          errDepartments: "Não foi possível carregar os departamentos. Pressione “Aplicar filtro” para tentar de novo.",
+          tableColumns: {
+            id: "ID", first_name: "Nome", last_name: "Sobrenome",
+            birth_date: "Nascimento", hire_date: "Contratação",
+            title: "Cargo", dept_name: "Departamento", department_name: "Departamento", department: "Departamento",
+            salary: "Salário",
+          },
+          detailLoading: "Carregando funcionário…",
+          detailErrorTitle: "Não foi possível carregar este funcionário",
+          employeeId: (id) => `Funcionário nº ${id}`,
+          present: "Atual",
+          none: "Nenhum registro",
+          genders: { M: "Masculino", F: "Feminino" },
+          currentTitle: "Cargo atual",
+          currentDepartment: "Departamento atual",
+          currentSalary: "Salário atual",
+          hireDate: "Data de contratação",
+          birthDate: "Data de nascimento",
+          gender: "Gênero",
+          departments: "Departamentos",
+          managerRoles: "Funções de gerência",
+          titles: "Cargos",
+          salaries: "Histórico salarial",
+          colDepartment: "Departamento",
+          colTitle: "Cargo",
+          colAmount: "Valor",
+          colPeriod: "Período",
+        },
+      };
+
+      let currentPage = 1;
+      let sortBy = "id";
+      let sortDir = "asc";
+      let active = true; // matches the Past/Current switch: true = current employees, false = past employees
+      let searchQuery = "";
+      let totalPages = 1;
+      let hasNext = false;
+      let hasPrev = false;
+
+      let searchDebounceTimer = null;
+      let activeRequest = null; // AbortController for the in-flight fetch, if any
+      let activeDetailRequest = null; // same idea, for the employee detail dialog
+
+      function t() {
+        const locale = document.documentElement.lang || "en";
+        return STRINGS[locale] || STRINGS.en;
+      }
+
+      function humanizeColumn(col) {
+        return col.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+
+      function columnLabel(col) {
+        return t().tableColumns[col] || humanizeColumn(col);
+      }
+
+      function displayValue(col, value) {
+        if (TITLE_COLUMNS.has(col)) return translateName("titles", value);
+        if (DEPARTMENT_COLUMNS.has(col)) return translateName("departments", value);
+        if (col === "salary" && value !== null && value !== undefined) return formatAmount(value);
+        return value;
+      }
+
+      function formatCell(value) {
+        if (value === null || value === undefined || value === "") return "—";
+        return String(value);
+      }
+
+      function renderState(html) {
+        document.getElementById("employeesContent").innerHTML = html;
+      }
+
+      function renderLoading() {
+        renderState(`<div class="empty-state"><p>${escapeHtml(t().loading)}</p></div>`);
+      }
+
+      function renderEmpty() {
+        renderState(`
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="10" width="32" height="28" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 18h32" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="18" cy="27" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M13 34c1-3 3.2-4.6 5-4.6s4 1.6 5 4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M29 26h7M29 31h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2>Nenhum funcionário encontrado</h2>
+            <p>Tente outra página ou volte mais tarde quando houver registros.</p>
+          </div>
+        `);
+      }
+
+      function renderError(message) {
+        renderState(`
+          <div class="empty-state">
+            <h2>${escapeHtml(t().errorTitle)}</h2>
+            <p>${escapeHtml(message)}</p>
+          </div>
+        `);
+      }
+
+      function renderTable(records) {
+        // Salary only exists for current employees (the backend reads the
+        // open-ended salary row), so past employees would just get a column of dashes.
+        const columns = Object.keys(records[0]).filter((c) => active || c !== "salary");
+
+        const headHtml = columns
+          .map((col) => {
+            const label = escapeHtml(columnLabel(col));
+            if (!SORTABLE_COLUMNS.has(col)) {
+              return `<th>${label}</th>`;
+            }
+            const isActive = col === sortBy;
+            const arrow = isActive ? (sortDir === "asc" ? " ▲" : " ▼") : "";
+            const ariaSort = isActive ? (sortDir === "asc" ? "ascending" : "descending") : "none";
+            return `<th class="sortable" data-column="${col}" role="button" tabindex="0" aria-sort="${ariaSort}">${label}${arrow}</th>`;
+          })
+          .join("");
+
+        const rowsHtml = records
+          .map((record) => {
+            const cellsHtml = columns
+              .map((c) => `<td>${escapeHtml(formatCell(displayValue(c, record[c])))}</td>`)
+              .join("");
+            // Rows are only clickable when the record carries an id to look up.
+            if (record.id === null || record.id === undefined) {
+              return `<tr>${cellsHtml}</tr>`;
+            }
+            return `<tr class="clickable" data-id="${escapeHtml(String(record.id))}" tabindex="0">${cellsHtml}</tr>`;
+          })
+          .join("");
+
+        renderState(`
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr>${headHtml}</tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `);
+      }
+
+      function updatePaginationControls() {
+        const firstBtn = document.getElementById("firstPageBtn");
+        const prevBtn = document.getElementById("prevPageBtn");
+        const nextBtn = document.getElementById("nextPageBtn");
+        const lastBtn = document.getElementById("lastPageBtn");
+        const pageDisplayBtn = document.getElementById("pageDisplayBtn");
+        const pageOfLabel = document.getElementById("pageOfLabel");
+
+        firstBtn.textContent = t().first;
+        prevBtn.textContent = t().prev;
+        nextBtn.textContent = t().next;
+        lastBtn.textContent = t().last;
+
+        firstBtn.disabled = !hasPrev;
+        prevBtn.disabled = !hasPrev;
+        nextBtn.disabled = !hasNext;
+        lastBtn.disabled = !hasNext;
+
+        // A fresh load always lands back in "display" mode, showing the
+        // page number as plain text rather than an editable input.
+        exitPageEditMode();
+        pageDisplayBtn.textContent = String(currentPage);
+        pageDisplayBtn.setAttribute("aria-label", t().pageJumpHint);
+        pageDisplayBtn.title = t().pageJumpHint;
+        pageOfLabel.textContent = t().ofLabel(totalPages);
+      }
+
+      function enterPageEditMode() {
+        const pageDisplayBtn = document.getElementById("pageDisplayBtn");
+        const pageInput = document.getElementById("pageInput");
+
+        pageInput.min = "1";
+        pageInput.max = String(totalPages);
+        pageInput.value = String(currentPage);
+        pageInput.setAttribute("aria-label", t().pageInputLabel);
+
+        pageDisplayBtn.hidden = true;
+        pageInput.hidden = false;
+        pageInput.focus();
+        pageInput.select();
+      }
+
+      function exitPageEditMode() {
+        const pageDisplayBtn = document.getElementById("pageDisplayBtn");
+        const pageInput = document.getElementById("pageInput");
+        pageInput.hidden = true;
+        pageDisplayBtn.hidden = false;
+      }
+
+      function commitPageInput() {
+        const pageInput = document.getElementById("pageInput");
+        const requested = parseInt(pageInput.value, 10);
+        exitPageEditMode();
+
+        if (Number.isNaN(requested)) return;
+
+        const clamped = Math.min(Math.max(requested, 1), totalPages);
+        if (clamped !== currentPage) {
+          loadPage(clamped);
+        }
+        // If it clamped back to the same page, exitPageEditMode() above
+        // already restored the text display — nothing further to do.
+      }
+
+      function updateResultsSummary(totalRows) {
+        document.getElementById("resultsSummary").textContent =
+          totalRows === undefined ? "" : t().resultsCount(totalRows);
+      }
+
+      // ---------------------------------------------
+      // Employee detail dialog — GET /employee/{id}
+      // ---------------------------------------------
+      function dateLocale() {
+        return document.documentElement.lang === "pt-BR" ? "pt-BR" : "en-US";
+      }
+
+      // "2010-06-26" -> localized date. Built from parts (not new Date(str))
+      // so the day never shifts with the viewer's timezone.
+      function formatDate(iso) {
+        if (!iso) return "—";
+        const [y, m, d] = String(iso).split("-").map(Number);
+        if (!y || !m || !d) return escapeHtml(String(iso));
+        return new Date(y, m - 1, d).toLocaleDateString(dateLocale(), {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+      }
+
+      function formatPeriod(from, to) {
+        const end = to === OPEN_ENDED_DATE ? t().present : formatDate(to);
+        return `${formatDate(from)} – ${end}`;
+      }
+
+      function formatAmount(amount) {
+        return Number(amount).toLocaleString(dateLocale());
+      }
+
+      // dept_name comes from a LEFT JOIN, so it can be null — fall back to the id.
+      function deptLabel(row) {
+        return translateName("departments", row.dept_name) || row.department_id;
+      }
+
+      function currentOf(rows) {
+        return rows.find((r) => r.to_date === OPEN_ENDED_DATE);
+      }
+
+      // Newest first — the current entry is what people look for.
+      function newestFirst(rows) {
+        return rows.slice().reverse();
+      }
+
+      function fact(label, value) {
+        return `<div class="detail-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
+      }
+
+      function historyTable(title, headers, rows, cellsFor) {
+        const body = rows.length
+          ? `<div class="table-wrapper"><table class="data-table">
+              <thead><tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+              <tbody>${rows.map((r) => `<tr>${cellsFor(r).map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table></div>`
+          : `<p class="detail-none">${escapeHtml(t().none)}</p>`;
+        return `<section class="detail-section"><h3>${escapeHtml(title)}</h3>${body}</section>`;
+      }
+
+      function renderEmployeeDetail(data) {
+        const s = t();
+        const emp = data.employee;
+        const currentTitle = currentOf(data.titles);
+        const currentDept = currentOf(data.departments);
+        const currentSalary = currentOf(data.salaries);
+
+        document.getElementById("employeeDialogTitle").textContent =
+          `${emp.first_name} ${emp.last_name}`;
+
+        const facts = [
+          fact(s.currentTitle, currentTitle ? translateName("titles", currentTitle.title) : "—"),
+          fact(s.currentDepartment, currentDept ? deptLabel(currentDept) : "—"),
+          fact(s.currentSalary, currentSalary ? formatAmount(currentSalary.amount) : "—"),
+          fact(s.hireDate, formatDate(emp.hire_date)),
+          fact(s.birthDate, formatDate(emp.birth_date)),
+          fact(s.gender, s.genders[emp.gender] || emp.gender || "—"),
+        ].join("");
+
+        const periodCell = (r) => formatPeriod(r.from_date, r.to_date);
+
+        document.getElementById("employeeDialogBody").innerHTML =
+          `<dl class="detail-facts">${facts}</dl>` +
+          historyTable(s.titles, [s.colTitle, s.colPeriod], newestFirst(data.titles),
+            (r) => [translateName("titles", r.title), periodCell(r)]) +
+          historyTable(s.departments, [s.colDepartment, s.colPeriod], newestFirst(data.departments),
+            (r) => [deptLabel(r), periodCell(r)]) +
+          historyTable(s.managerRoles, [s.colDepartment, s.colPeriod], newestFirst(data.manager_roles),
+            (r) => [deptLabel(r), periodCell(r)]) +
+          historyTable(s.salaries, [s.colAmount, s.colPeriod], newestFirst(data.salaries),
+            (r) => [formatAmount(r.amount), periodCell(r)]);
+      }
+
+      function openEmployee(id) {
+        const dialog = document.getElementById("employeeDialog");
+        const body = document.getElementById("employeeDialogBody");
+
+        if (activeDetailRequest) activeDetailRequest.abort();
+        const abortController = new AbortController();
+        activeDetailRequest = abortController;
+
+        document.getElementById("employeeDialogClose").setAttribute("aria-label", t().close);
+        document.getElementById("employeeDialogEyebrow").textContent = t().employeeId(id);
+        document.getElementById("employeeDialogTitle").textContent = "…";
+        body.innerHTML = `<div class="empty-state"><p>${escapeHtml(t().detailLoading)}</p></div>`;
+        if (!dialog.open) dialog.showModal();
+
+        fetch(`${API_BASE_URL}/employee/${encodeURIComponent(id)}`, { signal: abortController.signal })
+          .then((res) => {
+            if (!res.ok) {
+              return res
+                .json()
+                .catch(() => ({}))
+                .then((b) => {
+                  throw new Error(errorMessageFrom(b, res.status));
+                });
+            }
+            return res.json();
+          })
+          .then(renderEmployeeDetail)
+          .catch((err) => {
+            if (err.name === "AbortError") return;
+            document.getElementById("employeeDialogTitle").textContent = t().detailErrorTitle;
+            body.innerHTML = `<div class="empty-state"><p>${escapeHtml(err.message)}</p></div>`;
+          });
+      }
+
+      // ---------------------------------------------
+      // Advanced search — POST /employees/search
+      // ---------------------------------------------
+      // The backend validates titles against its own list but has no
+      // endpoint exposing it, so the options live here (same set as VALUE_NAMES).
+      const TITLE_OPTIONS = [
+        "Assistant Engineer", "Engineer", "Manager", "Senior Engineer",
+        "Senior Staff", "Staff", "Technique Leader",
+      ];
+      let departmentOptions = []; // [{ id, dept_name }] from GET /departments
+
+      function renderCheckList(containerId, items) {
+        const el = document.getElementById(containerId);
+        const checked = new Set([...el.querySelectorAll("input:checked")].map((i) => i.value));
+        const locale = document.documentElement.lang || "en";
+        el.innerHTML = items
+          .slice()
+          .sort((a, b) => a.label.localeCompare(b.label, locale))
+          .map((item) => `<label class="check-item"><input type="checkbox" value="${escapeHtml(item.value)}"${checked.has(item.value) ? " checked" : ""}><span>${escapeHtml(item.label)}</span></label>`)
+          .join("");
+      }
+
+      function renderTitleOptions() {
+        renderCheckList("titleOptions", TITLE_OPTIONS.map((v) => ({ value: v, label: translateName("titles", v) })));
+      }
+
+      function renderDepartmentOptions() {
+        renderCheckList("departmentOptions", departmentOptions.map((d) => ({ value: d.id, label: translateName("departments", d.dept_name) })));
+      }
+
+      function loadDepartments() {
+        return fetch(`${API_BASE_URL}/departments`)
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+          .then((list) => {
+            departmentOptions = list;
+            renderDepartmentOptions();
+          })
+          .catch(() => {
+            document.getElementById("departmentOptions").innerHTML =
+              `<p class="filter-hint">${escapeHtml(t().errDepartments)}</p>`;
+          });
+      }
+
+      function valueOf(id) {
+        return document.getElementById(id).value;
+      }
+
+      function intOrNull(id) {
+        const raw = valueOf(id).trim();
+        if (raw === "") return null;
+        const n = parseInt(raw, 10);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function checkedValues(containerId) {
+        return [...document.querySelectorAll(`#${containerId} input:checked`)].map((i) => i.value);
+      }
+
+      function readFilters() {
+        return {
+          departments: checkedValues("departmentOptions"),
+          titles: checkedValues("titleOptions"),
+          hire: { from: valueOf("hireFrom"), to: valueOf("hireTo") },
+          birth: { from: valueOf("birthFrom"), to: valueOf("birthTo") },
+          // Salary is read from each employee's *current* salary row, so it
+          // can't apply to past employees — those inputs are disabled then.
+          salaryMin: active ? intOrNull("salaryMin") : null,
+          salaryMax: active ? intOrNull("salaryMax") : null,
+          groupDepartment: valueOf("groupDepartment"),
+          groupTitle: valueOf("groupTitle"),
+        };
+      }
+
+      function countActiveFilters(f) {
+        return [
+          f.departments.length > 0,
+          f.titles.length > 0,
+          Boolean(f.hire.from || f.hire.to),
+          Boolean(f.birth.from || f.birth.to),
+          f.salaryMin !== null || f.salaryMax !== null,
+          Boolean(f.groupDepartment || f.groupTitle),
+        ].filter(Boolean).length;
+      }
+
+      function updateFilterCount(f) {
+        const badge = document.getElementById("filterCount");
+        const n = countActiveFilters(f);
+        badge.textContent = String(n);
+        badge.hidden = n === 0;
+      }
+
+      function setFilterNotice(message) {
+        document.getElementById("filterNotice").textContent = message || "";
+      }
+
+      function updateSalaryAvailability() {
+        document.getElementById("salaryMin").disabled = !active;
+        document.getElementById("salaryMax").disabled = !active;
+        document.getElementById("salaryNote").hidden = active;
+      }
+
+      // Builds the POST body from the current UI state. Returns { error }
+      // instead when a range is inverted, so a half-edited filter never
+      // reaches the server (it would just answer 422).
+      function buildSearchBody(pageNum) {
+        const f = readFilters();
+        updateFilterCount(f);
+
+        // ISO dates compare correctly as plain strings.
+        const inverted = (r) => r.from && r.to && r.from > r.to;
+        if (inverted(f.hire) || inverted(f.birth)) return { error: t().errDateRange };
+        if (f.salaryMin !== null && f.salaryMax !== null && f.salaryMin > f.salaryMax) {
+          return { error: t().errSalaryRange };
+        }
+
+        const body = {
+          active,
+          page: pageNum,
+          rows_per_page: ROWS_PER_PAGE,
+          sort_by: sortBy,
+          sort_dir: sortDir,
+        };
+        const q = searchQuery.trim();
+        if (q) body.q = q;
+        if (f.departments.length) body.departments = f.departments;
+        if (f.titles.length) body.titles = f.titles;
+
+        const dateRange = (r) => {
+          const out = {};
+          if (r.from) out.from = r.from; // the API's alias for from_
+          if (r.to) out.to = r.to;
+          return out;
+        };
+        if (f.hire.from || f.hire.to) body.hire_date = dateRange(f.hire);
+        if (f.birth.from || f.birth.to) body.birth_date = dateRange(f.birth);
+
+        if (f.salaryMin !== null || f.salaryMax !== null) {
+          body.salary = {};
+          if (f.salaryMin !== null) body.salary.min = f.salaryMin;
+          if (f.salaryMax !== null) body.salary.max = f.salaryMax;
+        }
+
+        // group_by is applied before sort_by, department first.
+        const groupBy = [];
+        if (f.groupDepartment) groupBy.push(["department", f.groupDepartment]);
+        if (f.groupTitle) groupBy.push(["title", f.groupTitle]);
+        if (groupBy.length) body.group_by = groupBy;
+
+        return { body };
+      }
+
+      function loadPage(page) {
+        // Any explicit load (button click, sort, filter, or a debounced
+        // search) supersedes a pending debounce timer.
+        clearTimeout(searchDebounceTimer);
+
+        const built = buildSearchBody(page);
+        if (built.error) {
+          setFilterNotice(built.error); // keep the previous results on screen
+          return;
+        }
+        setFilterNotice("");
+
+        // Cancel whatever request is still in flight — otherwise a slow
+        // response to an old keystroke could land after (and overwrite)
+        // the result of a newer one.
+        if (activeRequest) {
+          activeRequest.abort();
+        }
+        const abortController = new AbortController();
+        activeRequest = abortController;
+
+        renderLoading();
+
+        fetch(`${API_BASE_URL}/employees/search`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(built.body),
+          signal: abortController.signal,
+        })
+          .then((res) => {
+            if (!res.ok) {
+              return res
+                .json()
+                .catch(() => ({}))
+                .then((body) => {
+                  throw new Error(errorMessageFrom(body, res.status));
+                });
+            }
+            return res.json();
+          })
+          .then((body) => {
+            currentPage = body.page;
+            totalPages = body.total_pages || 1;
+            hasNext = Boolean(body.has_next);
+            hasPrev = Boolean(body.has_prev);
+
+            const records = Array.isArray(body.data) ? body.data : [];
+            updateResultsSummary(body.total_rows);
+
+            if (records.length === 0) {
+              renderEmpty();
+            } else {
+              renderTable(records);
+            }
+            updatePaginationControls();
+          })
+          .catch((err) => {
+            if (err.name === "AbortError") return; // superseded by a newer request — ignore
+
+            // Common cause during local dev: the backend isn't running yet,
+            // or API_BASE_URL doesn't match its actual host/port.
+            renderError(err.message);
+            updateResultsSummary(undefined);
+            updatePaginationControls();
+          });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadPage(currentPage);
+
+        document.getElementById("firstPageBtn").addEventListener("click", () => {
+          if (hasPrev) loadPage(1);
+        });
+        document.getElementById("prevPageBtn").addEventListener("click", () => {
+          if (hasPrev) loadPage(currentPage - 1);
+        });
+        document.getElementById("nextPageBtn").addEventListener("click", () => {
+          if (hasNext) loadPage(currentPage + 1);
+        });
+        document.getElementById("lastPageBtn").addEventListener("click", () => {
+          if (hasNext) loadPage(totalPages);
+        });
+
+        document.getElementById("pageDisplayBtn").addEventListener("click", enterPageEditMode);
+
+        const pageInput = document.getElementById("pageInput");
+        pageInput.addEventListener("blur", commitPageInput);
+        pageInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            pageInput.blur(); // triggers commitPageInput via the blur listener above
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            exitPageEditMode(); // cancel without committing
+          }
+        });
+
+        document.getElementById("activeToggle").addEventListener("change", (e) => {
+          active = e.target.checked;
+          updateSalaryAvailability();
+          // Past employees have no current salary, so sorting by it is meaningless.
+          if (!active && sortBy === "salary") {
+            sortBy = "id";
+            sortDir = "asc";
+          }
+          loadPage(1); // filtering changes the result set, so start over at page 1
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => {
+            loadPage(1); // a new search changes the result set, so start over at page 1
+          }, SEARCH_DEBOUNCE_MS);
+        });
+
+        // Advanced search panel. Every change re-runs the search; "Apply filter"
+        // just forces a fresh request with the current settings.
+        const filterPanel = document.getElementById("filterPanel");
+        const filterToggle = document.getElementById("filterToggle");
+        renderTitleOptions();
+        updateSalaryAvailability();
+        loadDepartments();
+
+        filterToggle.addEventListener("click", () => {
+          const opening = filterPanel.hidden;
+          filterPanel.hidden = !opening;
+          filterToggle.setAttribute("aria-expanded", String(opening));
+          if (opening && departmentOptions.length === 0) loadDepartments();
+        });
+
+        // Checkboxes, selects and dates: search as soon as the value is committed.
+        filterPanel.addEventListener("change", (e) => {
+          if (e.target.type === "number") return; // handled by the debounced "input" below
+          loadPage(1);
+        });
+        // Salary boxes fire on every keystroke, so debounce them like the search box.
+        filterPanel.addEventListener("input", (e) => {
+          if (e.target.type !== "number") return;
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => loadPage(1), SEARCH_DEBOUNCE_MS);
+        });
+
+        document.getElementById("filterApply").addEventListener("click", () => {
+          if (departmentOptions.length === 0) loadDepartments();
+          loadPage(currentPage);
+        });
+        document.getElementById("filterClear").addEventListener("click", () => {
+          filterPanel.querySelectorAll('input[type="checkbox"]').forEach((i) => { i.checked = false; });
+          filterPanel.querySelectorAll('input[type="date"], input[type="number"]').forEach((i) => { i.value = ""; });
+          filterPanel.querySelectorAll("select").forEach((sel) => { sel.value = ""; });
+          loadPage(1);
+        });
+
+        // Event delegation: the table is fully re-rendered on every load,
+        // so one listener on the container handles clicks on any header.
+        document.getElementById("employeesContent").addEventListener("click", (e) => {
+          const th = e.target.closest("th.sortable");
+          if (th) {
+            applySort(th.dataset.column);
+            return;
+          }
+          const row = e.target.closest("tr.clickable");
+          if (row) openEmployee(row.dataset.id);
+        });
+        document.getElementById("employeesContent").addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const th = e.target.closest("th.sortable");
+          if (th) {
+            e.preventDefault();
+            applySort(th.dataset.column);
+            return;
+          }
+          const row = e.target.closest("tr.clickable");
+          if (row && e.key === "Enter") {
+            e.preventDefault();
+            openEmployee(row.dataset.id);
+          }
+        });
+
+        // Employee dialog: close button, backdrop click, and cancelling any
+        // in-flight lookup when it closes (Esc is handled natively).
+        const employeeDialog = document.getElementById("employeeDialog");
+        document.getElementById("employeeDialogClose").addEventListener("click", () => employeeDialog.close());
+        employeeDialog.addEventListener("click", (e) => {
+          if (e.target === employeeDialog) employeeDialog.close(); // click landed on the backdrop
+        });
+        employeeDialog.addEventListener("close", () => {
+          if (activeDetailRequest) activeDetailRequest.abort();
+        });
+
+        function applySort(column) {
+          if (column === sortBy) {
+            sortDir = sortDir === "asc" ? "desc" : "asc";
+          } else {
+            sortBy = column;
+            sortDir = "asc";
+          }
+          loadPage(1); // sorting changes the result set, so start over at page 1
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

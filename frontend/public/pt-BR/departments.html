@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function () {
+    function getCookie(name) {
+      var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+    var stored = getCookie("hr_theme");
+    var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<title>Personnel — Departamentos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="departments">
+
+<header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">PN</span>
+      <span class="brand-name">Personnel</span>
+    </div>
+
+    <nav class="primary-nav" aria-label="Principal">
+      <a class="nav-link" data-page="home" href="index.html">
+        <span class="nav-dot" style="--dot-color: var(--accent);"></span>Início
+      </a>
+      <a class="nav-link" data-page="employees" href="employees.html">
+        <span class="nav-dot" style="--dot-color: var(--tab-emp);"></span>Funcionários
+      </a>
+      <a class="nav-link" data-page="departments" href="departments.html">
+        <span class="nav-dot" style="--dot-color: var(--tab-dpt);"></span>Departamentos
+      </a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="user-chip">
+        <span class="user-avatar" id="userAvatar">A</span>
+        <span class="user-name" id="userName">Alex Rowen</span>
+      </div>
+
+      <span class="demo-unavailable demo-unavailable--below" data-tooltip="Indisponível na versão de demonstração"><button class="logout-btn" id="logoutBtn" type="button" disabled>Sair</button></span>
+
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="lang-option" data-lang-option="en">EN</button>
+        <button type="button" class="lang-option" data-lang-option="pt-BR">PT</button>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="toggle-track">
+          <span class="toggle-thumb">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="desk">
+
+    <div class="page-header">
+      <span class="tab-code page-tab" style="--tab-color: var(--tab-dpt);">DPT</span>
+      <div>
+        <h1 class="page-title">Departamentos</h1>
+        <p class="page-sub">Revise a estrutura organizacional, as linhas hierárquicas e o número de funcionários por departamento.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="toolbar-search" type="search" id="deptSearch" placeholder="Pesquisar departamentos…" aria-label="Pesquisar departamentos…">
+      <div class="toolbar-actions">
+        <span class="demo-unavailable" data-tooltip="Indisponível na versão de demonstração"><button class="btn btn-ghost" type="button" disabled>Visualizar organograma</button></span>
+        <span class="demo-unavailable" data-tooltip="Indisponível na versão de demonstração"><button class="btn btn-primary" type="button" disabled>Adicionar departamento</button></span>
+      </div>
+    </div>
+
+    <p id="resultsSummary" class="results-summary" aria-live="polite"></p>
+    <div id="departmentsContent"></div>
+
+  </main>
+
+  <dialog id="deptDialog" class="employee-dialog dept-dialog" aria-labelledby="deptDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow" id="deptDialogEyebrow"></p>
+        <h2 class="dialog-title" id="deptDialogTitle"></h2>
+      </div>
+      <button type="button" class="dialog-close" id="deptDialogClose" aria-label="Fechar">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="metrics-controls">
+        <button type="button" class="btn btn-ghost" id="asOfPrev">← Ano anterior</button>
+        <label class="filter-field metrics-asof">
+          <span>Data de referência</span>
+          <input class="filter-input" type="date" id="asOfInput">
+        </label>
+        <button type="button" class="btn btn-ghost" id="asOfNext">Próximo ano →</button>
+        <span class="metrics-window" id="metricsWindow"></span>
+      </div>
+      <div id="metricsContent"></div>
+    </div>
+  </dialog>
+
+  <script src="../cookies.js"></script>
+  <script src="../theme.js"></script>
+  <script src="../auth.js"></script>
+  <script src="../lang.js"></script>
+  <script src="../common.js"></script>
+  <script src="../names.js"></script>
+  <script>
+    (function () {
+      const STRINGS = {
+        en: {
+          cols: { dept_name: "Department", employee_count: "Employees", total_salary: "Total salary", average_salary: "Avg. salary", managers: "Manager" },
+          loading: "Loading departments…",
+          summary: (depts, people) => `${depts} department${depts === 1 ? "" : "s"} · ${people} employee${people === 1 ? "" : "s"}`,
+          emptyTitle: "No departments found",
+          emptyDesc: "Try a different search.",
+          errorTitle: "Couldn't load departments",
+          retry: "Try again",
+          metrics: {
+            loading: "Loading metrics…",
+            emptyTitle: "No data for this period",
+            emptyDesc: "Try a different date.",
+            errorTitle: "Couldn't load metrics",
+            errAsOf: "That date isn't valid.",
+            chartsFailed: "The charts couldn't be loaded (Plotly didn't load). The data is still available below.",
+            showData: "Show data table",
+            window: (from, to) => `Last 4 full quarters: ${from} – ${to}`,
+            kpi: { headcount: "Headcount", hires: "Hires", layoffs: "Layoffs", transfers: "Transfers (in / out)", promotions: "Promotions", budget: "Avg. monthly budget" },
+            headcountSub: (change, since) => `${change} since start of ${since}`,
+            charts: { headcount: "Headcount (start of month)", budget: "Monthly budget", movements: "Staff movements", promotions: "Promotions" },
+            notes: { noZero: "axis doesn't start at zero", movements: "above zero: joining · below zero: leaving" },
+            series: { month: "Month", headcount: "Headcount", budget: "Budget", hires: "Hires", transfersIn: "Transfers in", transfersOut: "Transfers out", layoffs: "Layoffs", promotions: "Promotions" },
+          },
+        },
+        "pt-BR": {
+          cols: { dept_name: "Departamento", employee_count: "Funcionários", total_salary: "Salário total", average_salary: "Salário médio", managers: "Gerente" },
+          loading: "Carregando departamentos…",
+          summary: (depts, people) => `${depts} departamento${depts === 1 ? "" : "s"} · ${people} funcionário${people === 1 ? "" : "s"}`,
+          emptyTitle: "Nenhum departamento encontrado",
+          emptyDesc: "Tente outra pesquisa.",
+          errorTitle: "Não foi possível carregar os departamentos",
+          retry: "Tentar novamente",
+          metrics: {
+            loading: "Carregando métricas…",
+            emptyTitle: "Sem dados para este período",
+            emptyDesc: "Tente outra data.",
+            errorTitle: "Não foi possível carregar as métricas",
+            errAsOf: "Essa data não é válida.",
+            chartsFailed: "Não foi possível carregar os gráficos (o Plotly não carregou). Os dados continuam disponíveis abaixo.",
+            showData: "Mostrar tabela de dados",
+            window: (from, to) => `Últimos 4 trimestres completos: ${from} – ${to}`,
+            kpi: { headcount: "Headcount", hires: "Contratações", layoffs: "Demissões", transfers: "Transferências (entrada / saída)", promotions: "Promoções", budget: "Orçamento mensal médio" },
+            headcountSub: (change, since) => `${change} desde o início de ${since}`,
+            charts: { headcount: "Headcount (início do mês)", budget: "Orçamento mensal", movements: "Movimentações de pessoal", promotions: "Promoções" },
+            notes: { noZero: "o eixo não começa em zero", movements: "acima de zero: entradas · abaixo de zero: saídas" },
+            series: { month: "Mês", headcount: "Headcount", budget: "Orçamento", hires: "Contratações", transfersIn: "Transferências de entrada", transfersOut: "Transferências de saída", layoffs: "Demissões", promotions: "Promoções" },
+          },
+        },
+      };
+
+      const NUMERIC_COLUMNS = new Set(["employee_count", "total_salary", "average_salary"]);
+      const COLUMNS = ["dept_name", "employee_count", "total_salary", "average_salary", "managers"];
+      const ORG_ICON = `<svg viewBox="0 0 48 48" fill="none"><rect x="18" y="6" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="33" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="18" y="33" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="30" y="33" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M24 15v8M24 23H12v10M24 23h12v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+      let departments = [];
+      let searchQuery = "";
+      let sortBy = "dept_name";
+      let sortDir = "asc";
+
+      function t() {
+        return STRINGS[document.documentElement.lang] || STRINGS.en;
+      }
+
+      function numberLocale() {
+        return document.documentElement.lang === "pt-BR" ? "pt-BR" : "en-US";
+      }
+
+      function fmt(n) {
+        return Number(n).toLocaleString(numberLocale(), { maximumFractionDigits: 0 });
+      }
+
+      // Lowercase and strip accents so "gestao" matches "Gestão".
+      function normalize(text) {
+        return String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+
+      function displayName(dept) {
+        return translateName("departments", dept.dept_name);
+      }
+
+      function managerNames(dept) {
+        return (dept.managers || []).map((m) => m.name);
+      }
+
+      function visibleDepartments() {
+        const q = normalize(searchQuery.trim());
+        const list = q
+          ? departments.filter((d) =>
+              [displayName(d), d.dept_name, ...managerNames(d)].some((s) => normalize(s).includes(q)))
+          : departments.slice();
+
+        const locale = document.documentElement.lang || "en";
+        const dir = sortDir === "asc" ? 1 : -1;
+        const keyOf = (d) => {
+          if (sortBy === "dept_name") return displayName(d);
+          if (sortBy === "managers") return managerNames(d)[0] || "";
+          return d[sortBy] === null || d[sortBy] === undefined ? -1 : d[sortBy]; // missing averages sort lowest
+        };
+        list.sort((a, b) => {
+          const ka = keyOf(a);
+          const kb = keyOf(b);
+          const cmp = typeof ka === "number" ? ka - kb : String(ka).localeCompare(String(kb), locale);
+          return cmp * dir;
+        });
+        return list;
+      }
+
+      function stateHtml(title, desc, extra) {
+        return `<div class="empty-state"><div class="empty-icon" aria-hidden="true">${ORG_ICON}</div><h2>${escapeHtml(title)}</h2>${desc ? `<p>${escapeHtml(desc)}</p>` : ""}${extra || ""}</div>`;
+      }
+
+      function render() {
+        const content = document.getElementById("departmentsContent");
+        const summary = document.getElementById("resultsSummary");
+        const rows = visibleDepartments();
+
+        if (rows.length === 0) {
+          summary.textContent = "";
+          content.innerHTML = stateHtml(t().emptyTitle, t().emptyDesc);
+          return;
+        }
+
+        const people = rows.reduce((sum, d) => sum + d.employee_count, 0);
+        summary.textContent = t().summary(rows.length, fmt(people));
+
+        const head = COLUMNS.map((col) => {
+          const sorted = col === sortBy;
+          const ariaSort = sorted ? (sortDir === "asc" ? "ascending" : "descending") : "none";
+          const arrow = sorted ? (sortDir === "asc" ? " ▲" : " ▼") : "";
+          return `<th class="sortable${NUMERIC_COLUMNS.has(col) ? " num" : ""}" data-column="${col}" tabindex="0" aria-sort="${ariaSort}">${escapeHtml(t().cols[col])}<span aria-hidden="true">${arrow}</span></th>`;
+        }).join("");
+
+        const body = rows.map((d) => {
+          const managers = managerNames(d).join(", ") || "—";
+          return `<tr class="clickable" data-id="${escapeHtml(d.id)}" tabindex="0">
+            <td>${escapeHtml(displayName(d))}</td>
+            <td class="num">${fmt(d.employee_count)}</td>
+            <td class="num">${fmt(d.total_salary)}</td>
+            <td class="num">${d.average_salary === null || d.average_salary === undefined ? "—" : fmt(d.average_salary)}</td>
+            <td>${escapeHtml(managers)}</td>
+          </tr>`;
+        }).join("");
+
+        content.innerHTML = `<div class="table-wrapper"><table class="data-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+      }
+
+      function applySort(column) {
+        if (sortBy === column) {
+          sortDir = sortDir === "asc" ? "desc" : "asc";
+        } else {
+          sortBy = column;
+          // Text columns start A→Z, numeric columns start with the biggest.
+          sortDir = NUMERIC_COLUMNS.has(column) ? "desc" : "asc";
+        }
+        render();
+      }
+
+      // ---------------------------------------------
+      // Department metrics dialog — GET /department/{id}?as_of=YYYY-MM-DD
+      // ---------------------------------------------
+      // Pinned exact version. The "cartesian" bundle only has the line and
+      // bar traces used here, so it's far smaller than the full build.
+      const PLOTLY_URL = "https://cdn.jsdelivr.net/npm/plotly.js-cartesian-dist-min@2.35.2/plotly-cartesian.min.js";
+      let plotlyPromise = null;
+      let currentDeptId = null;
+      let lastMetrics = null; // last response, kept so charts can be redrawn on theme change
+      let activeMetricsRequest = null;
+
+      // Loaded on first use so the department list stays light.
+      function loadPlotly() {
+        if (window.Plotly) return Promise.resolve(window.Plotly);
+        if (!plotlyPromise) {
+          plotlyPromise = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = PLOTLY_URL;
+            script.onload = () => resolve(window.Plotly);
+            script.onerror = () => {
+              plotlyPromise = null; // allow a retry next time
+              reject(new Error("Plotly failed to load"));
+            };
+            document.head.appendChild(script);
+          });
+        }
+        return plotlyPromise;
+      }
+
+      function cssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      function isoFromDate(date) {
+        const mm = String(date.getMonth() + 1).padStart(2, "0");
+        const dd = String(date.getDate()).padStart(2, "0");
+        return `${date.getFullYear()}-${mm}-${dd}`;
+      }
+
+      function todayIso() {
+        return isoFromDate(new Date());
+      }
+
+      function shiftYears(iso, years) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return isoFromDate(new Date(y + years, m - 1, d));
+      }
+
+      // "2025-10-01" or "2025-10" -> "Oct 2025"
+      function monthLong(iso) {
+        const [y, m] = iso.split("-").map(Number);
+        return new Date(y, m - 1, 1).toLocaleDateString(numberLocale(), { month: "short", year: "numeric" });
+      }
+
+      // "2025-10" -> "Oct 25"
+      function monthShort(key) {
+        const [y, m] = key.split("-").map(Number);
+        const month = new Date(y, m - 1, 1).toLocaleDateString(numberLocale(), { month: "short" });
+        return `${month} ${String(y).slice(2)}`;
+      }
+
+      function signed(n, digits = 0) {
+        const abs = Math.abs(n).toLocaleString(numberLocale(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+        if (n > 0) return `+${abs}`;
+        if (n < 0) return `−${abs}`;
+        return abs;
+      }
+
+      function updateAsOfControls() {
+        const input = document.getElementById("asOfInput");
+        input.max = todayIso();
+        // An empty box means "today", so there's nothing later to step to.
+        document.getElementById("asOfNext").disabled = input.value === "";
+      }
+
+      function openDepartment(id) {
+        const dept = departments.find((d) => d.id === id);
+        if (!dept) return;
+        currentDeptId = id;
+        lastMetrics = null;
+
+        document.getElementById("deptDialogEyebrow").textContent = id;
+        document.getElementById("deptDialogTitle").textContent = displayName(dept);
+        document.getElementById("asOfInput").value = "";
+        document.getElementById("metricsWindow").textContent = "";
+        updateAsOfControls();
+
+        document.getElementById("deptDialog").showModal();
+        loadMetrics();
+      }
+
+      function loadMetrics() {
+        if (activeMetricsRequest) activeMetricsRequest.abort();
+        const controller = new AbortController();
+        activeMetricsRequest = controller;
+
+        const content = document.getElementById("metricsContent");
+        content.innerHTML = stateHtml(t().metrics.loading, "");
+
+        const asOf = document.getElementById("asOfInput").value;
+        const query = asOf ? `?as_of=${encodeURIComponent(asOf)}` : "";
+
+        fetch(`${API_BASE_URL}/department/${encodeURIComponent(currentDeptId)}${query}`, { signal: controller.signal })
+          .then((res) => {
+            if (res.ok) return res.json();
+            return res.json().catch(() => ({})).then((body) => {
+              const err = new Error(errorMessageFrom(body, res.status));
+              err.status = res.status;
+              throw err;
+            });
+          })
+          .then((data) => {
+            lastMetrics = data;
+            renderMetrics(data);
+          })
+          .catch((err) => {
+            if (err.name === "AbortError") return;
+            // The server's 422 wording is technical; a date input can only
+            // produce a bad as_of if the browser lets a future/odd date through.
+            const message = err.status === 422 ? t().metrics.errAsOf : err.message;
+            content.innerHTML = stateHtml(t().metrics.errorTitle, message);
+          });
+      }
+
+      function renderMetrics(data) {
+        const m = t().metrics;
+        const content = document.getElementById("metricsContent");
+        const rows = data.data;
+
+        document.getElementById("metricsWindow").textContent =
+          m.window(monthLong(data.window.from), monthLong(data.window.to));
+
+        const keys = ["headcount", "hires", "transfers_in", "transfers_out", "layoffs", "promotions"];
+        if (rows.length === 0 || rows.every((r) => keys.every((k) => !r[k]))) {
+          content.innerHTML = stateHtml(m.emptyTitle, m.emptyDesc);
+          return;
+        }
+
+        const sum = (k) => rows.reduce((s, r) => s + r[k], 0);
+        const first = rows[0];
+        const last = rows[rows.length - 1];
+        const delta = last.headcount - first.headcount;
+        const pct = first.headcount > 0 ? ` (${signed((delta / first.headcount) * 100, 1)}%)` : "";
+        const avgBudget = sum("budget") / rows.length;
+
+        const tile = (label, value, sub) =>
+          `<div class="kpi"><span class="kpi-label">${escapeHtml(label)}</span><span class="kpi-value">${escapeHtml(value)}</span>${sub ? `<span class="kpi-sub">${escapeHtml(sub)}</span>` : ""}</div>`;
+        const kpis = [
+          tile(`${m.kpi.headcount} (${monthLong(last.month)})`, fmt(last.headcount), m.headcountSub(signed(delta) + pct, monthLong(first.month))),
+          tile(m.kpi.hires, fmt(sum("hires"))),
+          tile(m.kpi.layoffs, fmt(sum("layoffs"))),
+          tile(m.kpi.transfers, `+${fmt(sum("transfers_in"))} / −${fmt(sum("transfers_out"))}`),
+          tile(m.kpi.promotions, fmt(sum("promotions"))),
+          tile(m.kpi.budget, fmt(avgBudget)),
+        ].join("");
+
+        const card = (id, title, note) =>
+          `<section class="chart-card"><h3>${escapeHtml(title)}${note ? ` <span class="chart-note">${escapeHtml(note)}</span>` : ""}</h3><div class="chart" id="${id}"></div></section>`;
+
+        const cols = ["month", "headcount", "budget", "hires", "transfersIn", "transfersOut", "layoffs", "promotions"];
+        const fieldOf = { transfersIn: "transfers_in", transfersOut: "transfers_out" };
+        const head = cols.map((c) => `<th${c === "month" ? "" : ' class="num"'}>${escapeHtml(m.series[c])}</th>`).join("");
+        const body = rows.map((r) =>
+          `<tr><td>${escapeHtml(monthLong(r.month))}</td>` +
+          cols.slice(1).map((c) => `<td class="num">${fmt(r[fieldOf[c] || c])}</td>`).join("") + `</tr>`
+        ).join("");
+
+        content.innerHTML =
+          `<div class="kpi-strip">${kpis}</div>` +
+          `<div class="chart-grid">` +
+            card("chartHeadcount", m.charts.headcount, m.notes.noZero) +
+            card("chartBudget", m.charts.budget, m.notes.noZero) +
+            card("chartMovements", m.charts.movements, m.notes.movements) +
+            card("chartPromotions", m.charts.promotions) +
+          `</div>` +
+          `<details class="data-details"><summary>${escapeHtml(m.showData)}</summary><div class="table-wrapper"><table class="data-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></details>`;
+
+        // The KPIs and table above don't need Plotly, so they stay useful
+        // even if the CDN is unreachable.
+        loadPlotly()
+          .then(() => {
+            if (lastMetrics === data && document.getElementById("chartHeadcount")) drawCharts(data);
+          })
+          .catch(() => {
+            document.querySelectorAll("#metricsContent .chart").forEach((el) => {
+              el.innerHTML = `<p class="filter-hint">${escapeHtml(m.chartsFailed)}</p>`;
+            });
+          });
+      }
+
+      function drawCharts(data) {
+        const P = window.Plotly;
+        const m = t().metrics;
+        const rows = data.data;
+        const labels = rows.map((r) => monthShort(r.month));
+        const col = (k) => rows.map((r) => r[k]);
+
+        const ink = cssVar("--ink");
+        const soft = cssVar("--ink-soft");
+        const line = cssVar("--line");
+        const color = {
+          blue: cssVar("--tab-rpt"),
+          amber: cssVar("--tab-dpt"),
+          green: cssVar("--accent"),
+          red: cssVar("--neg"),
+        };
+
+        const layout = (yaxis, extra) => Object.assign({
+          height: 250,
+          margin: { l: 56, r: 12, t: 6, b: 44 },
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          font: { family: cssVar("--font-body"), size: 12, color: soft },
+          separators: numberLocale() === "pt-BR" ? ",." : ".,",
+          hovermode: "x unified",
+          hoverlabel: { bgcolor: cssVar("--surface-raised"), bordercolor: line, font: { color: ink } },
+          showlegend: false,
+          xaxis: { type: "category", gridcolor: line, linecolor: line, fixedrange: true },
+          yaxis: Object.assign({ gridcolor: line, zerolinecolor: soft, linecolor: line, fixedrange: true, automargin: true }, yaxis),
+        }, extra);
+        const config = { displayModeBar: false, responsive: true };
+
+        const lineTrace = (name, key, c, fmtSpec) => ({
+          x: labels, y: col(key), type: "scatter", mode: "lines+markers", name,
+          line: { color: c, width: 2.5 }, marker: { size: 6 },
+          hovertemplate: `${name}: %{y:${fmtSpec}}<extra></extra>`,
+        });
+        const barTrace = (name, key, c, negate) => ({
+          x: labels, type: "bar", name, marker: { color: c },
+          y: negate ? col(key).map((v) => -v) : col(key),
+          customdata: col(key),
+          hovertemplate: `${name}: %{customdata}<extra></extra>`,
+        });
+
+        P.react("chartHeadcount", [lineTrace(m.series.headcount, "headcount", color.blue, ",d")], layout({ tickformat: ",d" }), config);
+        P.react("chartBudget", [lineTrace(m.series.budget, "budget", color.amber, ",.0f")], layout({ tickformat: "~s" }), config);
+        P.react("chartMovements", [
+          barTrace(m.series.hires, "hires", color.green, false),
+          barTrace(m.series.transfersIn, "transfers_in", color.blue, false),
+          barTrace(m.series.layoffs, "layoffs", color.red, true),
+          barTrace(m.series.transfersOut, "transfers_out", color.amber, true),
+        ], layout({ tickformat: ",d" }, { barmode: "relative", showlegend: true, legend: { orientation: "h", y: -0.28, font: { color: soft } }, margin: { l: 56, r: 12, t: 6, b: 70 } }), config);
+        P.react("chartPromotions", [barTrace(m.series.promotions, "promotions", color.green, false)], layout({ tickformat: ",d" }), config);
+      }
+
+      function load() {
+        const content = document.getElementById("departmentsContent");
+        document.getElementById("resultsSummary").textContent = "";
+        content.innerHTML = stateHtml(t().loading, "");
+
+        fetch(`${API_BASE_URL}/departments/overview`)
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+          .then((list) => {
+            departments = list;
+            render();
+          })
+          .catch((err) => {
+            content.innerHTML = stateHtml(
+              t().errorTitle,
+              err.message,
+              `<button class="btn btn-ghost" type="button" id="retryBtn">${escapeHtml(t().retry)}</button>`
+            );
+            document.getElementById("retryBtn").addEventListener("click", load);
+          });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("deptSearch").addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          if (departments.length) render();
+        });
+
+        const content = document.getElementById("departmentsContent");
+        content.addEventListener("click", (e) => {
+          const th = e.target.closest("th.sortable");
+          if (th) {
+            applySort(th.dataset.column);
+            return;
+          }
+          const row = e.target.closest("tr.clickable");
+          if (row) openDepartment(row.dataset.id);
+        });
+        content.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const th = e.target.closest("th.sortable");
+          if (!th) {
+            const row = e.target.closest("tr.clickable");
+            if (row && e.key === "Enter") {
+              e.preventDefault();
+              openDepartment(row.dataset.id);
+            }
+            return;
+          }
+          e.preventDefault();
+          applySort(th.dataset.column);
+          // render() rebuilt the header — put focus back on the same column.
+          const again = content.querySelector(`th[data-column="${th.dataset.column}"]`);
+          if (again) again.focus();
+        });
+
+        // Department dialog
+        const dialog = document.getElementById("deptDialog");
+        const asOfInput = document.getElementById("asOfInput");
+        document.getElementById("deptDialogClose").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (e) => {
+          if (e.target === dialog) dialog.close(); // click landed on the backdrop
+        });
+        dialog.addEventListener("close", () => {
+          if (activeMetricsRequest) activeMetricsRequest.abort();
+          currentDeptId = null;
+          lastMetrics = null;
+        });
+        asOfInput.addEventListener("change", () => {
+          updateAsOfControls();
+          loadMetrics();
+        });
+        // Step the window by a year; stepping past today just means "today".
+        document.getElementById("asOfPrev").addEventListener("click", () => {
+          asOfInput.value = shiftYears(asOfInput.value || todayIso(), -1);
+          updateAsOfControls();
+          loadMetrics();
+        });
+        document.getElementById("asOfNext").addEventListener("click", () => {
+          const next = shiftYears(asOfInput.value || todayIso(), 1);
+          asOfInput.value = next >= todayIso() ? "" : next;
+          updateAsOfControls();
+          loadMetrics();
+        });
+        // The theme toggle just flips data-theme, so redraw with the new colors.
+        new MutationObserver(() => {
+          if (dialog.open && lastMetrics && window.Plotly && document.getElementById("chartHeadcount")) {
+            drawCharts(lastMetrics);
+          }
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+        load();
+      });
+    })();
+  </script>
+</body>
+</html>

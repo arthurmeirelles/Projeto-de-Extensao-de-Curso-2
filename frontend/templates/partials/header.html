@@ -1,0 +1,46 @@
+<header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">PN</span>
+      <span class="brand-name">{{common.brand}}</span>
+    </div>
+
+    <nav class="primary-nav" aria-label="{{common.ariaPrimary}}">
+      <a class="nav-link" data-page="home" href="index.html">
+        <span class="nav-dot" style="--dot-color: var(--accent);"></span>{{common.nav.home}}
+      </a>
+      <a class="nav-link" data-page="employees" href="employees.html">
+        <span class="nav-dot" style="--dot-color: var(--tab-emp);"></span>{{common.nav.employees}}
+      </a>
+      <a class="nav-link" data-page="departments" href="departments.html">
+        <span class="nav-dot" style="--dot-color: var(--tab-dpt);"></span>{{common.nav.departments}}
+      </a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="user-chip">
+        <span class="user-avatar" id="userAvatar">A</span>
+        <span class="user-name" id="userName">Alex Rowen</span>
+      </div>
+
+      <span class="demo-unavailable demo-unavailable--below" data-tooltip="{{common.demoUnavailable}}"><button class="logout-btn" id="logoutBtn" type="button" disabled>{{common.logout}}</button></span>
+
+      <div class="lang-switch" role="group" aria-label="{{common.ariaLanguage}}">
+        <button type="button" class="lang-option" data-lang-option="en">EN</button>
+        <button type="button" class="lang-option" data-lang-option="pt-BR">PT</button>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="toggle-track">
+          <span class="toggle-thumb">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>

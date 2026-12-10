@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function () {
+    function getCookie(name) {
+      var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+    var stored = getCookie("hr_theme");
+    var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<title>Personnel — Início</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="home">
+
+<header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">PN</span>
+      <span class="brand-name">Personnel</span>
+    </div>
+
+    <nav class="primary-nav" aria-label="Principal">
+      <a class="nav-link" data-page="home" href="index.html">
+        <span class="nav-dot" style="--dot-color: var(--accent);"></span>Início
+      </a>
+      <a class="nav-link" data-page="employees" href="employees.html">
+        <span class="nav-dot" style="--dot-color: var(--tab-emp);"></span>Funcionários
+      </a>
+      <a class="nav-link" data-page="departments" href="departments.html">
+        <span class="nav-dot" style="--dot-color: var(--tab-dpt);"></span>Departamentos
+      </a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="user-chip">
+        <span class="user-avatar" id="userAvatar">A</span>
+        <span class="user-name" id="userName">Alex Rowen</span>
+      </div>
+
+      <span class="demo-unavailable demo-unavailable--below" data-tooltip="Indisponível na versão de demonstração"><button class="logout-btn" id="logoutBtn" type="button" disabled>Sair</button></span>
+
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="lang-option" data-lang-option="en">EN</button>
+        <button type="button" class="lang-option" data-lang-option="pt-BR">PT</button>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="toggle-track">
+          <span class="toggle-thumb">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="desk">
+
+    <section class="greeting">
+      <p class="eyebrow" id="todayDate">Loading date…</p>
+      <h1 class="greeting-text"><span id="greetingWord">Welcome</span>, <span id="greetingName">Alex</span>.</h1>
+      <p class="greeting-sub">Veja como está a situação da empresa hoje.</p>
+    </section>
+
+    <section class="stat-strip" aria-label="Organization overview">
+      <div class="stat">
+        <span class="stat-value" id="statEmployees">—</span>
+        <span class="stat-label">Funcionários</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-value" id="statDepartments">—</span>
+        <span class="stat-label">Departamentos</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-value">—</span>
+        <span class="stat-label">Vagas abertas</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-value">—</span>
+        <span class="stat-label">Integração concluída</span>
+      </div>
+    </section>
+
+    <section class="modules" aria-label="Sections">
+
+      <a href="employees.html" class="file-card" style="--tab-color: var(--tab-emp);">
+        <span class="tab-code">EMP</span>
+        <div class="file-card-body">
+          <h2>Funcionários</h2>
+          <p>Pesquise o quadro de funcionários, abra registros individuais e atualize detalhes de contratação.</p>
+        </div>
+        <div class="file-card-foot">
+          <span class="foot-stat">/api/employees</span>
+          <span class="foot-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a href="departments.html" class="file-card" style="--tab-color: var(--tab-dpt);">
+        <span class="tab-code">DPT</span>
+        <div class="file-card-body">
+          <h2>Departamentos</h2>
+          <p>Revise a estrutura organizacional, as linhas hierárquicas e o número de funcionários por departamento.</p>
+        </div>
+        <div class="file-card-foot">
+          <span class="foot-stat">/api/departments</span>
+          <span class="foot-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+    </section>
+
+  </main>
+
+  <script src="../cookies.js"></script>
+  <script src="../theme.js"></script>
+  <script src="../auth.js"></script>
+  <script src="../lang.js"></script>
+  <script src="../common.js"></script>
+  <script src="../home.js"></script>
+</body>
+</html>

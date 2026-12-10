@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "htmlLang": "en"
+  },
+  "common": {
+    "brand": "Personnel",
+    "ariaPrimary": "Primary",
+    "ariaLanguage": "Language",
+    "logout": "Log out",
+    "demoUnavailable": "Unavailable in demo version",
+    "nav": {
+      "home": "Home",
+      "employees": "Employees",
+      "departments": "Departments"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Home",
+      "greetingSub": "Here's where things stand across the org today.",
+      "stats": {
+        "employees": "Employees",
+        "departments": "Departments",
+        "openReqs": "Open requisitions",
+        "onboarding": "Onboarding complete"
+      },
+      "cards": {
+        "employees": {
+          "title": "Employees",
+          "desc": "Search the roster, open individual records, and update employment details."
+        },
+        "departments": {
+          "title": "Departments",
+          "desc": "Review org structure, reporting lines, and headcount by department."
+        }
+      }
+    },
+    "employees": {
+      "title": "Employees",
+      "pageTitle": "Employees",
+      "pageSub": "Search the roster, open individual records, and update employment details.",
+      "searchPlaceholder": "Search employees…",
+      "statusCurrent": "Current",
+      "statusPast": "Past",
+      "statusAria": "Show current employees",
+      "filters": {
+        "btn": "Filters",
+        "panelAria": "Advanced search",
+        "departments": "Departments",
+        "titles": "Titles",
+        "hireDate": "Hire date",
+        "birthDate": "Birth date",
+        "salary": "Current salary",
+        "from": "From",
+        "to": "To",
+        "min": "Min",
+        "max": "Max",
+        "groupBy": "Group by",
+        "groupDepartment": "Department",
+        "groupTitle": "Title",
+        "groupNone": "None",
+        "groupAsc": "A → Z",
+        "groupDesc": "Z → A",
+        "clear": "Clear filters",
+        "apply": "Apply filter",
+        "salaryPastNote": "Salary is only available for current employees."
+      },
+      "addBtn": "Add employee",
+      "emptyTitle": "No employees found",
+      "emptyDesc": "Try a different page, or check back once records are added."
+    },
+    "departments": {
+      "title": "Departments",
+      "pageTitle": "Departments",
+      "pageSub": "Review org structure, reporting lines, and headcount by department.",
+      "searchPlaceholder": "Search departments…",
+      "orgChartBtn": "Org chart view",
+      "addBtn": "Add department",
+      "metrics": {
+        "asOf": "As of",
+        "prevYear": "Previous year",
+        "nextYear": "Next year",
+        "close": "Close"
+      }
+    }
+  }
+}

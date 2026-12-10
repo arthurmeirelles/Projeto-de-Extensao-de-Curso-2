@@ -1,0 +1,12 @@
+# Ignore Python cache directories
+__pycache__/
+*.py[cod]
+
+# Ignore the virtual environment directory
+backend/.venv/
+
+# Ignore environment variables and secrets
+backend/.env
+
+# Ignore package metadata
+backend/*.egg-info/
