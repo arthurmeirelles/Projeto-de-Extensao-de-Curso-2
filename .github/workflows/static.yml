@@ -33,7 +33,7 @@ jobs:
       - name: Upload frontend public directory
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./frontend/public
+          path: './frontend/public'
 
       - name: Deploy to GitHub Pages
         id: deployment
