@@ -4,7 +4,7 @@
 // ---------------------------------------------
 
 // Where the FastAPI backend runs. Change it here, once.
-const API_BASE_URL = "http://localhost:4545";
+const API_BASE_URL = "https://projeto-de-extensao-de-curso-2-api.onrender.com";
 
 function escapeHtml(value) {
   return String(value)
