@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Swap the locale segment of the current path, keeping the same page.
       // "/en/employees.html" -> "/pt-BR/employees.html"
       const page = window.location.pathname.split("/").pop() || "index.html";
-      window.location.href = `/${optionLocale}/${page}`;
+      window.location.href = `../${optionLocale}/${page}`;
     });
   });
 });
