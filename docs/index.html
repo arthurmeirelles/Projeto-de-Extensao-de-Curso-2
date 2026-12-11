@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Projeto de Extensão de Curso</title>
+<script>
+  (function () {
+    // Language redirect
+
+    function getCookie(name) {
+      var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    // A manual choice (made via the language switcher on any page)
+    // always wins, regardless of browser language settings.
+    var manualChoice = getCookie("hr_lang");
+
+    var target;
+    if (manualChoice === "en" || manualChoice === "pt-BR") {
+      target = manualChoice;
+    } else {
+      var languages = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || "en"];
+
+      var ptIndex = -1;
+      var enIndex = -1;
+      for (var i = 0; i < languages.length; i++) {
+        var lang = languages[i].toLowerCase();
+        if (ptIndex === -1 && lang.indexOf("pt") === 0) ptIndex = i;
+        if (enIndex === -1 && lang.indexOf("en") === 0) enIndex = i;
+      }
+
+      // pt-BR wins if a "pt" language appears and either "en" is absent
+      // or "pt" is listed with higher priority (earlier) than "en".
+      var ptHasHigherPriority = ptIndex !== -1 && (enIndex === -1 || ptIndex < enIndex);
+      target = ptHasHigherPriority ? "pt-BR" : "en";
+    }
+
+    window.location.replace("/" + target + "/");
+  })();
+</script>
+</head>
+<body>
+  <!-- This page only redirects; if you land here with JS disabled,
+       fall back to English. -->
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=/en/">
+  </noscript>
+</body>
+</html>

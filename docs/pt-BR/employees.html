@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
     document.documentElement.setAttribute("data-theme", theme);
   })();
 </script>
-<title>Personnel — Employees</title>
+<title>Funcionários</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,15 +30,15 @@
       <span class="brand-name">Personnel</span>
     </div>
 
-    <nav class="primary-nav" aria-label="Primary">
+    <nav class="primary-nav" aria-label="Principal">
       <a class="nav-link" data-page="home" href="index.html">
-        <span class="nav-dot" style="--dot-color: var(--accent);"></span>Home
+        <span class="nav-dot" style="--dot-color: var(--accent);"></span>Início
       </a>
       <a class="nav-link" data-page="employees" href="employees.html">
-        <span class="nav-dot" style="--dot-color: var(--tab-emp);"></span>Employees
+        <span class="nav-dot" style="--dot-color: var(--tab-emp);"></span>Funcionários
       </a>
       <a class="nav-link" data-page="departments" href="departments.html">
-        <span class="nav-dot" style="--dot-color: var(--tab-dpt);"></span>Departments
+        <span class="nav-dot" style="--dot-color: var(--tab-dpt);"></span>Departamentos
       </a>
     </nav>
 
@@ -48,9 +48,9 @@
         <span class="user-name" id="userName">Alex Rowen</span>
       </div>
 
-      <span class="demo-unavailable demo-unavailable--below" data-tooltip="Unavailable in demo version"><button class="logout-btn" id="logoutBtn" type="button" disabled>Log out</button></span>
+      <span class="demo-unavailable demo-unavailable--below" data-tooltip="Indisponível na versão de demonstração"><button class="logout-btn" id="logoutBtn" type="button" disabled>Sair</button></span>
 
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Idioma">
         <button type="button" class="lang-option" data-lang-option="en">EN</button>
         <button type="button" class="lang-option" data-lang-option="pt-BR">PT</button>
       </div>
@@ -76,77 +76,77 @@
     <div class="page-header">
       <span class="tab-code page-tab" style="--tab-color: var(--tab-emp);">EMP</span>
       <div>
-        <h1 class="page-title">Employees</h1>
-        <p class="page-sub">Search the roster, open individual records, and update employment details.</p>
+        <h1 class="page-title">Funcionários</h1>
+        <p class="page-sub">Pesquise o quadro de funcionários, abra registros individuais e atualize detalhes de contratação.</p>
       </div>
     </div>
 
     <div class="toolbar">
-      <input class="toolbar-search" type="search" id="searchInput" placeholder="Search employees…">
+      <input class="toolbar-search" type="search" id="searchInput" placeholder="Pesquisar funcionários…">
       <div class="toolbar-actions">
         <button class="btn btn-ghost" type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">
-          Filters <span class="filter-count" id="filterCount" hidden></span>
+          Filtros <span class="filter-count" id="filterCount" hidden></span>
         </button>
         <label class="status-switch">
-          <span class="switch-side switch-past">Past</span>
-          <input type="checkbox" role="switch" id="activeToggle" aria-label="Show current employees" checked>
+          <span class="switch-side switch-past">Anteriores</span>
+          <input type="checkbox" role="switch" id="activeToggle" aria-label="Mostrar funcionários atuais" checked>
           <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-          <span class="switch-side switch-current">Current</span>
+          <span class="switch-side switch-current">Atuais</span>
         </label>
-        <span class="demo-unavailable" data-tooltip="Unavailable in demo version"><button class="btn btn-primary" type="button" disabled>Add employee</button></span>
+        <span class="demo-unavailable" data-tooltip="Indisponível na versão de demonstração"><button class="btn btn-primary" type="button" disabled>Adicionar funcionário</button></span>
       </div>
     </div>
 
-    <section class="filter-panel" id="filterPanel" aria-label="Advanced search" hidden>
+    <section class="filter-panel" id="filterPanel" aria-label="Busca avançada" hidden>
       <div class="filter-grid">
         <fieldset class="filter-group filter-group-wide">
-          <legend>Departments</legend>
+          <legend>Departamentos</legend>
           <div class="check-list" id="departmentOptions"></div>
         </fieldset>
 
         <fieldset class="filter-group">
-          <legend>Titles</legend>
+          <legend>Cargos</legend>
           <div class="check-list" id="titleOptions"></div>
         </fieldset>
 
         <fieldset class="filter-group">
-          <legend>Hire date</legend>
+          <legend>Data de contratação</legend>
           <div class="filter-row">
-            <label class="filter-field"><span>From</span><input class="filter-input" type="date" id="hireFrom"></label>
-            <label class="filter-field"><span>To</span><input class="filter-input" type="date" id="hireTo"></label>
+            <label class="filter-field"><span>De</span><input class="filter-input" type="date" id="hireFrom"></label>
+            <label class="filter-field"><span>Até</span><input class="filter-input" type="date" id="hireTo"></label>
           </div>
         </fieldset>
 
         <fieldset class="filter-group">
-          <legend>Birth date</legend>
+          <legend>Data de nascimento</legend>
           <div class="filter-row">
-            <label class="filter-field"><span>From</span><input class="filter-input" type="date" id="birthFrom"></label>
-            <label class="filter-field"><span>To</span><input class="filter-input" type="date" id="birthTo"></label>
+            <label class="filter-field"><span>De</span><input class="filter-input" type="date" id="birthFrom"></label>
+            <label class="filter-field"><span>Até</span><input class="filter-input" type="date" id="birthTo"></label>
           </div>
         </fieldset>
 
         <fieldset class="filter-group">
-          <legend>Current salary</legend>
+          <legend>Salário atual</legend>
           <div class="filter-row">
-            <label class="filter-field"><span>Min</span><input class="filter-input" type="number" id="salaryMin" min="0" step="1000" inputmode="numeric"></label>
-            <label class="filter-field"><span>Max</span><input class="filter-input" type="number" id="salaryMax" min="0" step="1000" inputmode="numeric"></label>
+            <label class="filter-field"><span>Mín.</span><input class="filter-input" type="number" id="salaryMin" min="0" step="1000" inputmode="numeric"></label>
+            <label class="filter-field"><span>Máx.</span><input class="filter-input" type="number" id="salaryMax" min="0" step="1000" inputmode="numeric"></label>
           </div>
-          <p class="filter-hint" id="salaryNote" hidden>Salary is only available for current employees.</p>
+          <p class="filter-hint" id="salaryNote" hidden>O salário só está disponível para funcionários atuais.</p>
         </fieldset>
 
         <fieldset class="filter-group filter-group-full">
-          <legend>Group by</legend>
+          <legend>Agrupar por</legend>
           <div class="filter-row filter-row-selects">
-            <label class="filter-field"><span>Department</span>
+            <label class="filter-field"><span>Departamento</span>
               <select class="filter-input" id="groupDepartment">
-                <option value="">None</option>
+                <option value="">Nenhum</option>
                 <option value="asc">A → Z</option>
                 <option value="desc">Z → A</option>
               </select>
             </label>
-            <label class="filter-field"><span>Title</span>
+            <label class="filter-field"><span>Cargo</span>
               <select class="filter-input" id="groupTitle">
-                <option value="">None</option>
+                <option value="">Nenhum</option>
                 <option value="asc">A → Z</option>
                 <option value="desc">Z → A</option>
               </select>
@@ -158,8 +158,8 @@
       <p class="filter-notice" id="filterNotice" role="status"></p>
 
       <div class="filter-actions">
-        <button class="btn btn-ghost" type="button" id="filterClear">Clear filters</button>
-        <button class="btn btn-primary btn-solid" type="button" id="filterApply">Apply filter</button>
+        <button class="btn btn-ghost" type="button" id="filterClear">Limpar filtros</button>
+        <button class="btn btn-primary btn-solid" type="button" id="filterApply">Aplicar filtro</button>
       </div>
     </section>
 
@@ -374,8 +374,8 @@
                 <path d="M29 26h7M29 31h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
               </svg>
             </div>
-            <h2>No employees found</h2>
-            <p>Try a different page, or check back once records are added.</p>
+            <h2>Nenhum funcionário encontrado</h2>
+            <p>Tente outra página ou volte mais tarde quando houver registros.</p>
           </div>
         `);
       }
